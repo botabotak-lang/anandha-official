@@ -3,7 +3,9 @@
 import { useEffect, useState } from "react";
 import { MessageCircle, ChevronRight } from "lucide-react";
 
-export const LP_LINE_URL = process.env.NEXT_PUBLIC_LP_LINE_URL || "https://lin.ee/bbJLZFe";
+const DEFAULT_LINE_URL = "https://lin.ee/bbJLZFe";
+const envLineUrl = process.env.NEXT_PUBLIC_LP_LINE_URL;
+export const LP_LINE_URL = envLineUrl && /^https:\/\/(lin\.ee|line\.me)\//.test(envLineUrl) ? envLineUrl : DEFAULT_LINE_URL;
 
 type TrackingWindow = Window & {
   fbq?: (...args: unknown[]) => void;

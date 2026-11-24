@@ -11,9 +11,11 @@
 .lp-note { font-size: 13px; line-height: 1.9; color: #615c56; }
 .lp-photo { display: block; width: 100%; height: auto; border-radius: 16px; margin: 22px 0 30px; }
 .lp-portrait { width: 160px; margin: 0 auto 32px; border-radius: 50%; }
-.lp-section-1 { padding-top: 28px; background: #f9f7f2; }
+.lp-section-1 { padding-top: 20px; padding-bottom: 40px; background: #f9f7f2; }
+.lp-section-1 .lp-copy { margin-bottom: 14px; }
+.lp-section-1 .lp-line { margin: 14px 0 12px; }
 .lp-section-1 .lp-copy:first-child { color: #5f7161; font-weight: 700; }
-.lp-section-1 .lp-photo { max-height: 230px; object-fit: cover; }
+.lp-section-1 .lp-photo { margin: 18px 0 0; }
 .lp-section-5 .lp-copy, .lp-section-7 .lp-copy { margin-bottom: 22px; }
 .lp-section-8 .lp-copy:not(:first-child) { border-top: 1px solid #d9dfd5; padding-top: 26px; }
 .lp-section-9 { background: #f9f7f2; }

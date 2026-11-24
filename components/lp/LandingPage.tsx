@@ -6,7 +6,6 @@ import treatment from "@/public/images/lp/treatment-scene.webp";
 import owner from "@/public/images/lp/owner_circle.png";
 import beforeAfter from "@/public/images/lp/before-after.jpg";
 import consultation from "@/public/images/lp/flow_2.webp";
-import front from "@/public/images/lp/treatment_front.jpg";
 import ear from "@/public/images/lp/solution.jpg";
 import caseOne from "@/public/images/lp/case-01-card-v6.jpg";
 import caseTwo from "@/public/images/lp/case-02-card-v6.jpg";
@@ -14,10 +13,9 @@ import temple from "@/public/images/lp/sairinji-front.webp";
 import room from "@/public/images/lp/feature-temple.webp";
 
 const photos: Record<string, { src: typeof treatment; alt: string }> = {
-  "1:2": { src: treatment, alt: "和室で耳に施術している様子" },
+  "1:5": { src: treatment, alt: "和室で耳に施術している様子" },
   "3:0": { src: owner, alt: "オーナーの窪田佑美" },
   "3:8": { src: beforeAfter, alt: "窪田佑美の時期の異なる写真" },
-  "4:2": { src: front, alt: "耳に小さな粒を貼る施術の様子" },
   "4:4": { src: consultation, alt: "サロンで相談している様子" },
   "4:5": { src: ear, alt: "耳に貼った肌色のテープ" },
   "5:1": { src: caseOne, alt: "40代前半のお客様の記録カード" },
@@ -50,7 +48,7 @@ export function LandingPage() {
       const section = i + 1;
       if (section === 11) return <footer className="lp-footer" key={section}>
         <p>{blocks[0].split("\n")[0]}</p>
-        <p><a href="/lp/tokushoho/">特定商取引法に基づく表記</a>｜<a href="/lp/privacy/">プライバシーポリシー</a></p>
+        <p><a href="/lp/tokushoho">特定商取引法に基づく表記</a>｜<a href="/lp/privacy">プライバシーポリシー</a></p>
       </footer>;
       return <section className={`lp-section lp-section-${section}`} key={section}>
         {blocks.map((block, index) => {
