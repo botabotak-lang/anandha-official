@@ -1,0 +1,40 @@
+.lp-shell { max-width: 540px; margin: 0 auto; background: #fafaf9; box-shadow: 0 0 70px #5f716110; font-size: 16px; line-height: 2; }
+.lp-section { padding: 64px 20px; }
+.lp-section:nth-child(even) { background: #f1f3ee; }
+.lp-copy { margin: 0 0 26px; white-space: pre-wrap; overflow-wrap: anywhere; }
+.lp-copy h1, .lp-copy h2, .lp-copy h3 { color: #5f7161; font-weight: 700; line-height: 1.65; }
+.lp-copy h1 { font-size: clamp(24px, 6.4vw, 32px); letter-spacing: -.04em; }
+.lp-copy h2 { font-size: 22px; margin-bottom: 28px; }
+.lp-copy h2::after { content: ""; display: block; width: 42px; height: 2px; background: #c5a059; margin-top: 20px; }
+.lp-copy h3 { font-size: 18px; margin-bottom: 14px; }
+.lp-copy strong { color: #5f7161; font-weight: 700; }
+.lp-note { font-size: 13px; line-height: 1.9; color: #615c56; }
+.lp-photo { display: block; width: 100%; height: auto; border-radius: 16px; margin: 22px 0 30px; }
+.lp-portrait { width: 160px; margin: 0 auto 32px; border-radius: 50%; }
+.lp-section-1 { padding-top: 28px; background: #f9f7f2; }
+.lp-section-1 .lp-copy:first-child { color: #5f7161; font-weight: 700; }
+.lp-section-1 .lp-photo { max-height: 230px; object-fit: cover; }
+.lp-section-5 .lp-copy, .lp-section-7 .lp-copy { margin-bottom: 22px; }
+.lp-section-8 .lp-copy:not(:first-child) { border-top: 1px solid #d9dfd5; padding-top: 26px; }
+.lp-section-9 { background: #f9f7f2; }
+.lp-section-9 .lp-copy:first-child { font-size: 24px; font-weight: 700; color: #5f7161; }
+.lp-line { display: flex; align-items: center; justify-content: center; gap: 8px; width: 100%; min-height: 60px; padding: 14px 10px; border-radius: 999px; background: #00C300; color: #fff; font-size: 16px; font-weight: 700; box-shadow: 0 6px 18px #00C30025; margin: 24px 0 16px; line-height: 1.5; }
+.lp-line svg { flex-shrink: 0; }
+.lp-line:hover { background: #00B300; }
+.lp-shell a:focus-visible { outline: 3px solid #5f7161; outline-offset: 5px; }
+.lp-sticky { position: fixed; z-index: 50; bottom: 0; left: 0; right: 0; padding: 10px 16px calc(10px + env(safe-area-inset-bottom)); background: #ffffffed; border-top: 1px solid #e7e5e4; }
+.lp-sticky .lp-line { max-width: 500px; margin: 0 auto; }
+.lp-footer { padding: 30px 16px 120px; font-size: 13px; text-align: center; }
+.lp-footer a, .lp-back { text-decoration: underline; text-underline-offset: 4px; }
+.lp-section iframe { border: 0; border-radius: 16px; }
+.lp-legal { padding: 48px 20px; }
+.lp-legal h1 { font-size: 24px; color: #5f7161; font-weight: 700; margin-bottom: 32px; }
+.lp-legal h2 { font-size: 20px; color: #5f7161; font-weight: 700; margin: 30px 0 14px; }
+.lp-legal p { margin-bottom: 16px; overflow-wrap: anywhere; }
+.lp-legal-item { padding-left: 18px; position: relative; }
+.lp-legal-item::before { content: "•"; position: absolute; left: 0; color: #5f7161; }
+.lp-legal table { border-collapse: collapse; width: 100%; }
+.lp-legal th, .lp-legal td { border: 1px solid #e7e5e4; padding: 14px 10px; text-align: left; vertical-align: top; overflow-wrap: anywhere; }
+.lp-legal th { background: #f1f3ee; width: 30%; font-weight: 500; }
+.lp-back { display: inline-block; margin-top: 40px; color: #5f7161; }
+@media (min-width: 768px) { .lp-sticky { display: none; } .lp-footer { padding-bottom: 40px; } .lp-section { padding-left: 32px; padding-right: 32px; } }
