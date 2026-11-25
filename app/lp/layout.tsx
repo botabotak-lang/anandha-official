@@ -1,9 +1,12 @@
 import type { Metadata } from "next";
 import Script from "next/script";
 import "./lp.css";
-import { Shippori_Mincho, Noto_Sans_JP } from "next/font/google";
-const mincho = Shippori_Mincho({ weight: ["500", "600"], subsets: ["latin"], variable: "--lp-mincho", display: "swap" });
-const sans = Noto_Sans_JP({ weight: ["400", "500", "700"], subsets: ["latin"], variable: "--lp-sans", display: "swap" });
+import { Shippori_Mincho, Zen_Kaku_Gothic_Antique, Lora, Inter } from "next/font/google";
+const mincho = Shippori_Mincho({ weight: ["600", "700"], subsets: ["latin"], variable: "--lp-mincho", display: "swap" });
+const sans = Zen_Kaku_Gothic_Antique({ weight: ["500", "700"], subsets: ["latin"], variable: "--lp-sans", display: "swap" });
+
+const lora = Lora({ weight: ["500"], style: ["normal", "italic"], subsets: ["latin"], variable: "--lp-lora", display: "swap" });
+const inter = Inter({ weight: ["500", "700"], subsets: ["latin"], variable: "--lp-inter", display: "swap" });
 
 export const metadata: Metadata = { robots: { index: false, follow: false } };
 
@@ -11,7 +14,7 @@ export default function LPLayout({ children }: { children: React.ReactNode }) {
   const pixelId = process.env.NEXT_PUBLIC_META_PIXEL_ID;
   const clarityId = process.env.NEXT_PUBLIC_CLARITY_ID;
   return <>
-    <div className={`lp-root ${mincho.variable} ${sans.variable}`}>{children}</div>
+    <div className={`lp-root ${mincho.variable} ${sans.variable} ${lora.variable} ${inter.variable}`}>{children}</div>
     {pixelId && <Script id="lp-meta-pixel" strategy="afterInteractive">{`
       !function(f,b,e,v,n,t,s){if(f.fbq)return;n=f.fbq=function(){n.callMethod?
       n.callMethod.apply(n,arguments):n.queue.push(arguments)};if(!f._fbq)f._fbq=n;

@@ -20,7 +20,7 @@ export function LineButton({ position, id }: { position: string; id?: string }) 
   return <a id={id} className="lp-line" href={LP_LINE_URL} onClick={track}>
     <MessageCircle size={23} aria-hidden="true" />
     <span>LINEで体験の日時を選ぶ</span>
-    <ChevronRight size={20} aria-hidden="true" />
+    <ChevronRight className="lp-line-chevron" size={20} aria-hidden="true" />
   </a>;
 }
 
