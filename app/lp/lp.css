@@ -147,7 +147,32 @@
 .lp-differences>.lp-heading { font-size:21px; letter-spacing:0; }
 .lp-point h3 { font-size:18px; letter-spacing:-.01em; }
 .lp-case blockquote { font-size:17px; letter-spacing:-.01em; }
-.lp-text { color:#3f443d; }
+.lp-prose .lp-text,.lp-point .lp-text,.lp-ear .lp-text,.lp-answer .lp-text,.lp-steps .lp-text { color:#3f443d; }
+.lp-closing>.lp-text,.lp-hero-offer>.lp-text { color:#fff; }
+.lp-hero-visual { height:345px; }
+.lp-hero-visual>img { object-position:center 30%; }
+.lp-hero-visual:after { inset:50% 0 0; background:linear-gradient(transparent,#f9f7f2e6 62%,#f9f7f2); }
+.lp-hero-copy { margin-top:-92px; background:none; }
+.lp-check { font-size:0; background:#5f7161; border-color:#5f7161; }
+.lp-check:before { content:""; width:9px; height:5px; border-left:1.5px solid #fff; border-bottom:1.5px solid #fff; transform:rotate(-45deg) translate(1px,-1px); }
+.lp-prose .lp-text { margin-bottom:22px; line-height:2; }
+.lp-steps .lp-text { text-align:center; }
+.lp-temple .lp-photo+.lp-text,.lp-temple .lp-photo:last-of-type { margin-bottom:22px; }
+/* 文字の大きさの底上げ（50代以降でも読める大きさに） */
+.lp-header>span { display:flex; flex-direction:column; line-height:1.15; }
+.lp-header small { font-family:var(--lp-sans),sans-serif; font-size:10px; letter-spacing:.12em; color:#8a7443; }
+.lp-note { font-size:12px; }
+.lp-badges>div { font-size:12px; line-height:1.5; }
+.lp-concerns li,.lp-answer .lp-text,.lp-reservation .lp-text,.lp-address p,.lp-case .lp-text,.lp-point .lp-aside { font-size:15px; }
+.lp-steps .lp-text,.lp-ear .lp-text,.lp-closing .lp-text { font-size:15px; }
+.lp-line { font-size:16px; }
+.lp-sticky p { font-size:13px; }
+.lp-sticky p strong { font-size:17px; color:#a88239; font-weight:700; }
+.lp-hero-offer>.lp-text { font-size:13px; }
+.lp-footer { font-size:12px; }
+.lp-concerns li:nth-child(even) { transform:none; }
+.lp-concerns li { margin:12px 0; }
+.lp-closing .lp-closing-quote { font-size:28px; color:#f9edce; }
 .lp-legal h1 { font-size: 24px; color: #5f7161; font-weight: 700; margin-bottom: 32px; }
 .lp-legal h2 { font-size: 20px; color: #5f7161; font-weight: 700; margin: 30px 0 14px; }
 .lp-legal p { margin-bottom: 16px; overflow-wrap: anywhere; }

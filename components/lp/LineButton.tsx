@@ -25,5 +25,5 @@ export function LineButton({ position, id }: { position: string; id?: string }) 
 }
 
 export function StickyLineButton() {
-  return <div className="lp-sticky"><p>通常3,080円 → 1,500円（税込）</p><LineButton position="sticky" /></div>;
+  return <div className="lp-sticky"><p>通常3,080円 → <strong>1,500円</strong>（税込）</p><LineButton position="sticky" /></div>;
 }
