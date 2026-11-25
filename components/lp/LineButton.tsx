@@ -1,6 +1,5 @@
 "use client";
 
-import { useEffect, useState } from "react";
 import { MessageCircle, ChevronRight } from "lucide-react";
 
 const DEFAULT_LINE_URL = "https://lin.ee/bbJLZFe";
@@ -26,15 +25,5 @@ export function LineButton({ position, id }: { position: string; id?: string }) 
 }
 
 export function StickyLineButton() {
-  const [visible, setVisible] = useState(false);
-  useEffect(() => {
-    const first = document.getElementById("lp-first-line");
-    if (!first) return;
-    const observer = new IntersectionObserver(([entry]) => {
-      setVisible(!entry.isIntersecting && entry.boundingClientRect.bottom <= 0);
-    });
-    observer.observe(first);
-    return () => observer.disconnect();
-  }, []);
-  return visible ? <div className="lp-sticky"><LineButton position="sticky" /></div> : null;
+  return <div className="lp-sticky"><p>通常3,080円 → 1,500円（税込）</p><LineButton position="sticky" /></div>;
 }

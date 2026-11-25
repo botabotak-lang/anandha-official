@@ -1,6 +1,9 @@
 import type { Metadata } from "next";
 import Script from "next/script";
 import "./lp.css";
+import { Shippori_Mincho, Noto_Sans_JP } from "next/font/google";
+const mincho = Shippori_Mincho({ weight: ["500", "600"], subsets: ["latin"], variable: "--lp-mincho", display: "swap" });
+const sans = Noto_Sans_JP({ weight: ["400", "500", "700"], subsets: ["latin"], variable: "--lp-sans", display: "swap" });
 
 export const metadata: Metadata = { robots: { index: false, follow: false } };
 
@@ -8,7 +11,7 @@ export default function LPLayout({ children }: { children: React.ReactNode }) {
   const pixelId = process.env.NEXT_PUBLIC_META_PIXEL_ID;
   const clarityId = process.env.NEXT_PUBLIC_CLARITY_ID;
   return <>
-    {children}
+    <div className={`lp-root ${mincho.variable} ${sans.variable}`}>{children}</div>
     {pixelId && <Script id="lp-meta-pixel" strategy="afterInteractive">{`
       !function(f,b,e,v,n,t,s){if(f.fbq)return;n=f.fbq=function(){n.callMethod?
       n.callMethod.apply(n,arguments):n.queue.push(arguments)};if(!f._fbq)f._fbq=n;
