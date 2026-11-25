@@ -17,27 +17,27 @@
   --radius-pill:999px;
   --shadow-card:4px 4px 15px rgba(95,113,97,.22);
   --shadow-photo:12px 12px 0 rgba(95,113,97,.3);
-  --shadow-photo-left:-12px 12px 0 rgba(95,113,97,.3);
+  --shadow-photo-left:var(--shadow-photo);
   --shadow-label:4px 4px 0 var(--main);
   --shadow-concern:4px 4px 4px rgba(40,51,42,.18);
   --shadow-button:2px 4px 4px rgba(0,0,0,.2),inset 0 6px 4px rgba(255,255,255,.25);
-  --size-note:12px;
+  --size-note:13px;
   --size-small:13px;
-  --size-detail:14px;
+  --size-detail:15px;
   --size-secondary:15px;
   --size-body:16px;
-  --size-label:17px;
+  --size-label:16px;
   --size-intro:18px;
-  --size-subtitle:19px;
-  --size-quote:20px;
+  --size-subtitle:18px;
+  --size-quote:18px;
   --size-h3:21px;
-  --size-callout:22px;
-  --size-unit:24px;
+  --size-callout:21px;
+  --size-unit:21px;
   --size-h2:26px;
-  --size-number:28px;
-  --size-mini-result:36px;
+  --size-number:26px;
+  --size-mini-result:40px;
   --size-result:40px;
-  --size-hero-result:56px;
+  --size-hero-result:60px;
   --size-price:60px;
   background:var(--bg);
   color:var(--ink);
@@ -48,7 +48,7 @@
 .lp-shell { max-width:540px; margin:auto; background:var(--bg); font-size:var(--size-body); line-height:1.9; text-align:left; }
 .lp-shell p,.lp-shell figure,.lp-shell blockquote { margin:0; }
 .lp-shell h1,.lp-shell h2,.lp-shell h3 { font-family:var(--lp-mincho),serif; font-weight:600; font-feature-settings:"palt"; }
-.lp-shell h3 { font-size:var(--size-h3); line-height:1.45; letter-spacing:-.04em; color:var(--ink); margin:0 0 24px; }
+.lp-shell h3 { font-size:var(--size-h3); line-height:1.45; letter-spacing:-.05em; color:var(--ink); margin:0 0 24px; }
 .lp-header { position:fixed; top:0; width:100%; max-width:540px; height:56px; z-index:40; display:flex; align-items:center; gap:9px; padding:8px 20px; background:var(--bg); border-bottom:1px solid var(--main); color:var(--main); font-family:var(--lp-mincho),serif; font-size:var(--size-callout); }
 .lp-header img { width:36px; height:36px; object-fit:contain; }
 .lp-header>span { display:flex; flex-direction:column; line-height:1.2; }
@@ -159,7 +159,7 @@
 .lp-experience-top,.lp-closing>.lp-section { padding:56px 16px; }
 .lp-experience-top .lp-heading { color:var(--white); }
 .lp-experience-top .lp-offer-card { padding-top:0; }
-.lp-experience-top .lp-price-title { position:relative; background:var(--main); color:var(--white); border-radius:var(--radius-small); letter-spacing:.08em; padding:10px 4px; margin-bottom:16px; }
+.lp-experience-top .lp-price-title { position:relative; background:var(--main); color:var(--white); border-radius:var(--radius-small); letter-spacing:.05em; padding:10px 4px; margin-bottom:16px; }
 .lp-steps { list-style:none; padding:24px; margin:0; background:var(--white); border-radius:var(--radius-card); }
 .lp-steps li { display:grid; grid-template-columns:64px minmax(0,1fr); gap:16px; align-items:start; padding:24px 0; }
 .lp-steps li:first-child { padding-top:0; }
@@ -204,13 +204,37 @@
 .lp-hero-visual { height:320px; }
 .lp-hero-copy { margin-top:-118px; }
 .lp-hero-copy:before { inset:30px 0 0; background:linear-gradient(transparent,rgba(249,247,242,.9) 34%,var(--bg) 60%); }
-.lp-differences>.lp-heading,.lp-records>.lp-heading { font-size:21px; letter-spacing:-.06em; }
-.lp-concerns li { font-size:16px; letter-spacing:-.02em; }
-.lp-case blockquote { font-size:18px; letter-spacing:-.04em; }
-.lp-faq summary { font-size:16px; letter-spacing:-.03em; }
-.lp-shell .lp-steps .lp-text { font-size:16px; letter-spacing:-.02em; }
+.lp-differences>.lp-heading,.lp-records>.lp-heading { font-size:21px; letter-spacing:-.05em; }
+.lp-concerns li { font-size:16px; letter-spacing:-.05em; }
+.lp-case blockquote { font-size:18px; letter-spacing:-.05em; }
+.lp-faq summary { font-size:var(--size-secondary); letter-spacing:-.05em; }
+.lp-shell .lp-steps .lp-text { font-size:16px; letter-spacing:-.05em; }
 .lp-hero-minus { font-size:40px; font-weight:700; line-height:1; margin:0 2px 0 4px; }
-.lp-result-number>span:first-child { font-size:30px; margin-right:2px; }
+.lp-result-number>span:first-child { font-size:26px; margin-right:2px; }
+.lp-closing .lp-heading { background:none; -webkit-background-clip:border-box; background-clip:border-box; -webkit-text-fill-color:currentColor; color:var(--white); }
+/* 検証役の指摘で直した所（白いカードの繰り返し・料金の強さ・グラデーションの数） */
+.lp-marker { background-image:linear-gradient(rgba(197,160,89,.38),rgba(197,160,89,.38)); }
+.lp-shell .lp-note { color:var(--ink); opacity:.72; }
+.lp-hero-visual { width:100%; }
+.lp-price-number>strong { font-weight:700; color:var(--ink); }
+.lp-steps { background:none; padding:0; border-radius:0; }
+.lp-steps li { grid-template-columns:40px minmax(0,1fr); }
+.lp-steps li+li { border-top:1px solid var(--main); }
+.lp-step-number { width:auto; height:auto; background:none; border-radius:0; font-size:var(--size-result); line-height:1; color:var(--gold); place-items:start; }
+.lp-mini-cases { display:block; background:none; box-shadow:none; border-radius:0; padding:0; }
+.lp-mini-cases article { display:flex; justify-content:space-between; align-items:baseline; padding:12px 4px; border-top:1px solid var(--main); }
+.lp-mini-cases article:last-child { border-bottom:1px solid var(--main); }
+.lp-mini-cases article+article { border-left:0; }
+.lp-temple-banner:after { background:linear-gradient(transparent 30%,rgba(40,51,42,.72)); opacity:1; }
+.lp-temple-banner { place-items:end start; }
+.lp-temple-banner .lp-heading { text-shadow:none; padding:0 24px 20px; text-align:left; }
+.lp-experience-top { background:var(--main); }
+.lp-concerns li { box-shadow:4px 4px 0 rgba(95,113,97,.3); }
+.lp-concerns { padding-top:48px; padding-bottom:48px; }
+.lp-profile,.lp-records { padding-top:80px; padding-bottom:80px; }
+.lp-hero-minus,.lp-result-number>span:first-child { position:relative; top:-.12em; }
+.lp-comparison figure:last-child figcaption { background:var(--main); }
+.lp-comparison figcaption { font-size:var(--size-secondary); }
 .lp-legal { padding:48px 20px; }
 .lp-legal h1 { font-size:var(--size-unit); color:var(--main); font-weight:700; margin-bottom:32px; }
 .lp-legal h2 { font-size:var(--size-quote); color:var(--main); font-weight:700; margin:30px 0 14px; }

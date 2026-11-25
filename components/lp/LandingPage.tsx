@@ -10,21 +10,18 @@ import corridor from "@/public/images/lp/shoot_portrait_corridor.jpg";
 import sofa from "@/public/images/lp/shoot_sofa_talk.jpg";
 import ear from "@/public/images/lp/solution.jpg";
 import earSide from "@/public/images/lp/shoot_ear_side.jpg";
-import earClose from "@/public/images/lp/shoot_ear_close.jpg";
 import caseOneBefore from "@/public/images/lp/case1_before.jpg";
 import caseOneAfter from "@/public/images/lp/case1_after.jpg";
 import caseTwoBefore from "@/public/images/lp/case2_before.jpg";
 import caseTwoAfter from "@/public/images/lp/case2_after.jpg";
 import sky from "@/public/images/lp/shoot_temple_sky.jpg";
-import corridorTwo from "@/public/images/lp/shoot_portrait_corridor2.jpg";
 import room from "@/public/images/lp/shoot_shoji_wide.jpg";
 import temple from "@/public/images/lp/sairinji-front.webp";
 
 const clean = (text: string) => text.replaceAll("**", "");
 const storyHighlights = [
-  "私の体重は増え続けました。", "人に会うことへの抵抗が", "なくなったことです。",
-  "「高校のときより痩せたよね？」", "本来の自分になれた。",
-  "何かの形でお寺に貢献したい。", "悩みを話せる場所にしたい。", "私は最高に幸せです。",
+  "私の体重は増え続けました。", "本来の自分になれた。",
+  "何かの形でお寺に貢献したい。", "私は最高に幸せです。",
 ];
 function Text({ text }: { text: string }) {
   const marked = storyHighlights.reduce((value, phrase) => value.replaceAll(phrase, `**${phrase}**`), text);
@@ -105,7 +102,7 @@ function Records() {
   })}<div className="lp-mini-cases">{s[4][3].split("\n").map(line => <article key={line}><p>{line.split("　")[0]}</p><Result text={line.split("　")[1]} /></article>)}</div><P text={s[4][4]} /><LineButton position="section-5" /></section>;
 }
 function TempleStory() {
-  return <section className="lp-temple"><div className="lp-temple-banner"><Photo src={sky} /><Heading text={s[5][0]} /></div><div className="lp-section"><div className="lp-prose">{s[5].slice(1, 6).map((text, i) => <P text={text} key={i} />)}<Photo src={corridorTwo} className="lp-story-portrait lp-story-left" />{s[5].slice(6, 8).map((text, i) => <P text={text} key={i} />)}<Photo src={room} className="lp-room" /><P text={s[5][8]} className="lp-story-intro" /></div></div></section>;
+  return <section className="lp-temple"><div className="lp-temple-banner"><Photo src={sky} /><Heading text={s[5][0]} /></div><div className="lp-section"><div className="lp-prose">{s[5].slice(1, 6).map((text, i) => <P text={text} key={i} />)}{s[5].slice(6, 8).map((text, i) => <P text={text} key={i} />)}<Photo src={room} className="lp-room" /><P text={s[5][8]} className="lp-story-intro" /></div></div></section>;
 }
 const stepsFrom = (text: string) => text.split("\n").slice(1).join("\n").split(/(?=[①②③④])/).filter(Boolean).map(step => step.trim().replace(/^[①②③④]\s*/, "").replace(/\n[　 ]+/g, "\n"));
 function Experience() {
@@ -119,7 +116,7 @@ function Questions() {
   })}</section>;
 }
 function Closing() {
-  return <section className="lp-closing"><Photo src={earClose} /><div className="lp-section"><Heading text={s[8][0]} particles /><p className="lp-text lp-closing-quote"><span><Typeset text={s[8][1]} /></span></p><P text={s[8][2]} /><P text={s[8][3]} /><div className="lp-offer-card"><Price text={s[8][4]} /><LineButton position="section-9" /></div></div></section>;
+  return <section className="lp-closing"><div className="lp-section"><Heading text={s[8][0]} particles /><p className="lp-text lp-closing-quote"><span><Typeset text={s[8][1]} /></span></p><P text={s[8][2]} /><P text={s[8][3]} /><div className="lp-offer-card"><Price text={s[8][4]} /><LineButton position="section-9" /></div></div></section>;
 }
 function Access() {
   const lines=s[9][0].split("\n");

@@ -2,8 +2,8 @@ import type { Metadata } from "next";
 import Script from "next/script";
 import "./lp.css";
 import { Shippori_Mincho, Zen_Kaku_Gothic_Antique, Lora, Inter } from "next/font/google";
-const mincho = Shippori_Mincho({ weight: ["600", "700"], subsets: ["latin"], variable: "--lp-mincho", display: "swap" });
-const sans = Zen_Kaku_Gothic_Antique({ weight: ["500", "700"], subsets: ["latin"], variable: "--lp-sans", display: "swap" });
+const mincho = Shippori_Mincho({ weight: ["600", "700"], subsets: ["latin"], variable: "--lp-mincho", display: "swap", preload: false });
+const sans = Zen_Kaku_Gothic_Antique({ weight: ["500", "700"], subsets: ["latin"], variable: "--lp-sans", display: "swap", preload: false });
 
 const lora = Lora({ weight: ["500"], style: ["normal", "italic"], subsets: ["latin"], variable: "--lp-lora", display: "swap" });
 const inter = Inter({ weight: ["500", "700"], subsets: ["latin"], variable: "--lp-inter", display: "swap" });
