@@ -238,8 +238,6 @@
 /* 11/26 お客様の記録に数値とコメントを足した所 */
 .lp-point-photo { margin-bottom:32px; }
 .lp-point .lp-point-photo .lp-photo { margin-bottom:0; aspect-ratio:3/2; object-fit:cover; }
-.lp-point:nth-of-type(2) .lp-point-photo { margin-left:12px; }
-.lp-point:nth-of-type(2) .lp-point-photo .lp-photo { box-shadow:-12px 12px 0 rgba(95,113,97,.3); }
 .lp-transformation .lp-photo { aspect-ratio:11/32; }
 .lp-case-weight { text-align:center; margin-top:20px; }
 .lp-shell .lp-case-weight .lp-case-result { margin:0; }
@@ -254,7 +252,7 @@
 .lp-metric-change span { font-size:var(--size-small); }
 .lp-metric-change b,.lp-result-number b,.lp-hero-number b { font-weight:inherit; font-variant-numeric:tabular-nums; }
 .lp-case-comment { margin-top:20px; }
-.lp-case-comment p { font-size:var(--size-secondary); line-height:1.8; text-align:justify; }
+.lp-case-comment p { font-size:var(--size-secondary); line-height:1.8; }
 .lp-case-comment p+p { margin-top:12px; }
 /* 11/26 動き。スクリプトが動いたとき（.lp-js）だけ、最初の状態を隠す */
 @keyframes lp-zoom-out { from { transform:scale(1.12); } to { transform:scale(1); } }
@@ -273,6 +271,7 @@
 .lp-js .lp-badges>div:nth-child(3) { animation-delay:1.2s; }
 .lp-line { position:relative; overflow:hidden; }
 .lp-js .lp-line:after { content:""; position:absolute; top:0; bottom:0; left:0; width:28%; background:rgba(255,255,255,.38); animation:lp-sheen 3.6s ease-in-out infinite; pointer-events:none; }
+.lp-js .lp-sticky .lp-line:after { display:none; }
 .lp-js .lp-arrow { animation:lp-nudge 1.6s ease-in-out infinite; }
 .lp-js .lp-marker[data-anim] { background-size:0 42%; transition:background-size .9s .15s cubic-bezier(.3,.7,.2,1); }
 .lp-js .lp-marker[data-anim].is-in { background-size:100% 42%; }
