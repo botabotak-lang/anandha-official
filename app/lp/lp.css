@@ -296,6 +296,18 @@
 .lp-js .lp-sticky { transform:translateY(110%); transition:transform .4s ease-out; }
 .lp-js .lp-sticky.is-shown { transform:none; }
 @media(prefers-reduced-motion:reduce) { .lp-shell *,.lp-shell *:before,.lp-shell *:after { animation:none !important; transition:none !important; } }
+/* 11/26 ヘッダーのメニューと、料金の帯の色かぶり */
+html:has(.lp-root) { scroll-behavior:smooth; }
+.lp-shell section[id] { scroll-margin-top:56px; }
+.lp-menu { margin-left:auto; font-family:var(--lp-sans),sans-serif; }
+.lp-menu summary { list-style:none; cursor:pointer; padding:5px 12px; border:1px solid var(--main); border-radius:var(--radius-small); font-size:var(--size-small); line-height:1.7; color:var(--main); }
+.lp-menu summary::-webkit-details-marker { display:none; }
+.lp-menu[open] summary { background:var(--main); color:var(--white); }
+.lp-menu nav { position:absolute; top:56px; left:0; right:0; background:var(--bg); border-bottom:1px solid var(--main); padding:4px 24px 12px; box-shadow:var(--shadow-card); }
+.lp-menu nav a { display:block; padding:13px 4px; font-family:var(--lp-mincho),serif; font-size:var(--size-label); line-height:1.5; color:var(--ink); text-decoration:none; }
+.lp-menu nav a+a { border-top:1px solid var(--main-10); }
+.lp-experience-top .lp-offer-card { padding-top:20px; }
+.lp-experience-top .lp-price-title { background:none; color:var(--ink); border-radius:0; border-bottom:1px solid var(--main); padding:0 4px 12px; font-family:var(--lp-mincho),serif; font-size:var(--size-subtitle); letter-spacing:-.05em; }
 .lp-legal { padding:48px 20px; }
 .lp-legal h1 { font-size:var(--size-unit); color:var(--main); font-weight:700; margin-bottom:32px; }
 .lp-legal h2 { font-size:var(--size-quote); color:var(--main); font-weight:700; margin:30px 0 14px; }

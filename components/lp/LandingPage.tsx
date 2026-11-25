@@ -22,6 +22,7 @@ import diffDining from "@/public/images/lp/diff_dining.webp";
 import { beforeAfterCases } from "@/lib/beforeAfterCases";
 import { Motion } from "./Motion";
 
+const menu = [["profile", "オーナーについて"], ["difference", "今までのダイエットとの違い"], ["records", "通われた方の記録"], ["temple", "お寺の中のサロン"], ["experience", "体験の内容と料金"], ["faq", "よくある質問"], ["access", "アクセス"]];
 const clean = (text: string) => text.replaceAll("**", "");
 const storyHighlights = [
   "私の体重は増え続けました。", "本来の自分になれた。",
@@ -88,7 +89,7 @@ function Concerns() {
   return <section className="lp-section lp-concerns"><Heading text={s[1][0]} /><ul data-anim="list">{s[1][1].split("□").filter(Boolean).map((item, i) => <li key={i} style={{ transitionDelay: `${i * 90}ms` }}><span className="lp-check" aria-hidden="true" /><span>{item.trim().replace(/\n　/g, "\n")}</span></li>)}</ul><div className="lp-arrow" aria-hidden="true" /><p className="lp-text lp-concern-end"><Typeset text={s[1][2]} particles /></p></section>;
 }
 function Profile() {
-  return <section className="lp-section lp-profile">
+  return <section className="lp-section lp-profile" id="profile">
     <div className="lp-profile-top"><Photo src={portrait} alt="オーナーの窪田佑美" /><Heading text={s[2][0]} /></div>
     <div className="lp-prose">{s[2].slice(1, 7).map((text, i) => i === 1 ? <p className="lp-text lp-story-intro" key={i}>{text.split(/(3年|50万円)/).map((part, j) => /^(3年|50万円)$/.test(part) ? <strong className="lp-story-number" key={j}>{part}</strong> : part)}</p> : <P text={text} key={i} />)}</div>
     <div className="lp-transformation"><P text={s[2][7].split("\n")[0]} /><div className="lp-gold-medallion" data-anim="pop"><span>{clean(s[2][7].split("\n")[1]).split(/(4|60|50|で、|から)/).map((part, i) => /^(4|60|50)$/.test(part) ? <strong key={i}>{part}</strong> : /^(で、|から)$/.test(part) ? <span key={i}>{part}<br /></span> : part)}</span></div><Comparison before={ownerBefore} after={ownerAfter} who="オーナー" /></div>
@@ -97,12 +98,12 @@ function Profile() {
   </section>;
 }
 function Differences() {
-  return <section className="lp-section lp-differences"><Heading text={s[3][0]} />{[s[3][1], s[3][3], s[3][4]].map((text, i) => <article className="lp-point" key={i} data-anim="point"><span className="lp-number">{i + 1}</span><h3><Typeset text={clean(text.split("\n")[0]).replace(/^[①②③]\s*/, "")} /></h3><div className="lp-point-photo" data-anim="wipe"><Photo src={[diffExercise, diffDining, sofa][i]} alt={["箱にしまった運動靴と、片づけたダンベルとマット（イメージ）", "外食のテーブル（イメージ）", "オーナーがお客様とお話ししている様子"][i]} /></div><P text={text.split("\n").slice(1).join("\n")} />{i === 0 && <P text={s[3][2]} className="lp-aside" />}</article>)}<aside className="lp-ear"><h3><Typeset text={s[3][5].split("\n")[0]} /></h3><div className="lp-ear-photos" data-anim="pair"><Photo src={ear} alt="耳に小さな粒を貼っている様子" /><Photo src={earSide} alt="粒を貼った耳" /></div><P text={s[3][5].split("\n").slice(1).join("\n")} /></aside></section>;
+  return <section className="lp-section lp-differences" id="difference"><Heading text={s[3][0]} />{[s[3][1], s[3][3], s[3][4]].map((text, i) => <article className="lp-point" key={i} data-anim="point"><span className="lp-number">{i + 1}</span><h3><Typeset text={clean(text.split("\n")[0]).replace(/^[①②③]\s*/, "")} /></h3><div className="lp-point-photo" data-anim="wipe"><Photo src={[diffExercise, diffDining, sofa][i]} alt={["箱にしまった運動靴と、片づけたダンベルとマット（イメージ）", "外食のテーブル（イメージ）", "オーナーがお客様とお話ししている様子"][i]} /></div><P text={text.split("\n").slice(1).join("\n")} />{i === 0 && <P text={s[3][2]} className="lp-aside" />}</article>)}<aside className="lp-ear"><h3><Typeset text={s[3][5].split("\n")[0]} /></h3><div className="lp-ear-photos" data-anim="pair"><Photo src={ear} alt="耳に小さな粒を貼っている様子" /><Photo src={earSide} alt="粒を貼った耳" /></div><P text={s[3][5].split("\n").slice(1).join("\n")} /></aside></section>;
 }
 const caseHighlights = ["体重だけでなく体脂肪率も下がって", "体重もウエストも変化して"];
 const kana = (text: string) => text.replaceAll("ヶ", "か");
 function Records() {
-  return <section className="lp-section lp-records"><Heading text={s[4][0]} />{[[caseOneBefore, caseOneAfter], [caseTwoBefore, caseTwoAfter]].map(([before, after], i) => {
+  return <section className="lp-section lp-records" id="records"><Heading text={s[4][0]} />{[[caseOneBefore, caseOneAfter], [caseTwoBefore, caseTwoAfter]].map(([before, after], i) => {
     const lines = s[4][i + 1].split("\n");
     const record = beforeAfterCases[i];
     const [weight, ...others] = record.metrics;
@@ -119,14 +120,14 @@ function Records() {
   })}<div className="lp-mini-cases">{s[4][3].split("\n").map(line => <article key={line}><p>{line.split("　")[0]}</p><Result text={line.split("　")[1]} /></article>)}</div><P text={s[4][4]} /><LineButton position="section-5" /></section>;
 }
 function TempleStory() {
-  return <section className="lp-temple"><div className="lp-temple-banner" data-anim="banner"><Photo src={sky} /><Heading text={s[5][0]} /></div><div className="lp-section"><div className="lp-prose">{s[5].slice(1, 6).map((text, i) => <P text={text} key={i} />)}{s[5].slice(6, 8).map((text, i) => <P text={text} key={i} />)}<div data-anim="wipe"><Photo src={room} className="lp-room" alt="最林寺の中にあるAnandahの部屋" /></div><P text={s[5][8]} className="lp-story-intro" /></div></div></section>;
+  return <section className="lp-temple" id="temple"><div className="lp-temple-banner" data-anim="banner"><Photo src={sky} /><Heading text={s[5][0]} /></div><div className="lp-section"><div className="lp-prose">{s[5].slice(1, 6).map((text, i) => <P text={text} key={i} />)}{s[5].slice(6, 8).map((text, i) => <P text={text} key={i} />)}<div data-anim="wipe"><Photo src={room} className="lp-room" alt="最林寺の中にあるAnandahの部屋" /></div><P text={s[5][8]} className="lp-story-intro" /></div></div></section>;
 }
 const stepsFrom = (text: string) => text.split("\n").slice(1).join("\n").split(/(?=[①②③④])/).filter(Boolean).map(step => step.trim().replace(/^[①②③④]\s*/, "").replace(/\n[　 ]+/g, "\n"));
 function Experience() {
-  return <section className="lp-experience"><div className="lp-section lp-experience-top"><Heading text={s[6][0]} /><div className="lp-offer-card"><Price text={s[6][1]} /></div></div><div className="lp-section"><Heading text={s[6][2].split("\n")[0]} /><ol className="lp-steps" data-anim="list">{stepsFrom(s[6][2]).map((text, i) => <li key={i} style={{ transitionDelay: `${i * 140}ms` }}><span className="lp-step-number" aria-hidden="true">{i + 1}</span><P text={text} /></li>)}</ol><LineButton position="section-7" /><div className="lp-reservation"><h3><Typeset text={s[6][4].split("\n")[0]} /></h3><ol>{stepsFrom(s[6][4]).map((text, i) => <li key={i}><span className="lp-number" aria-hidden="true">{i + 1}</span><P text={text} /></li>)}</ol></div></div></section>;
+  return <section className="lp-experience" id="experience"><div className="lp-section lp-experience-top"><Heading text={s[6][0]} /><div className="lp-offer-card"><Price text={s[6][1]} /></div></div><div className="lp-section"><Heading text={s[6][2].split("\n")[0]} /><ol className="lp-steps" data-anim="list">{stepsFrom(s[6][2]).map((text, i) => <li key={i} style={{ transitionDelay: `${i * 140}ms` }}><span className="lp-step-number" aria-hidden="true">{i + 1}</span><P text={text} /></li>)}</ol><LineButton position="section-7" /><div className="lp-reservation"><h3><Typeset text={s[6][4].split("\n")[0]} /></h3><ol>{stepsFrom(s[6][4]).map((text, i) => <li key={i}><span className="lp-number" aria-hidden="true">{i + 1}</span><P text={text} /></li>)}</ol></div></div></section>;
 }
 function Questions() {
-  return <section className="lp-section lp-faq"><Heading text={s[7][0]} />{s[7].slice(1).map((text, i) => {
+  return <section className="lp-section lp-faq" id="faq"><Heading text={s[7][0]} />{s[7].slice(1).map((text, i) => {
     const lines = text.split("\n");
     const end = lines.findIndex(line => !line.startsWith("**"));
     return <details key={i} open={i === 0}><summary><span className="lp-question-letter">Q.</span><span><Typeset text={clean(lines.slice(0, end).join("\n")).replace(/^Q\. /, "")} /></span><span className="lp-toggle" aria-hidden="true" /></summary><div className="lp-answer"><span className="lp-answer-letter">A.</span><P text={lines.slice(end).join("\n")} /></div></details>;
@@ -137,8 +138,8 @@ function Closing() {
 }
 function Access() {
   const lines=s[9][0].split("\n");
-  return <section className="lp-section lp-access"><Heading text="アクセス" /><Photo src={temple} alt="最林寺の正面" /><div className="lp-address"><p>{lines.slice(0,2).join("\n")}</p><p>{lines.slice(2,4).join("\n")}</p><p>{lines[4]}</p><p>{lines.slice(5).join("\n")}</p></div><iframe title="最林寺内 Anandahの所在地" src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3272.6330405352337!2d138.26049419999998!3d34.89056!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x601a4f85adbfa935%3A0x7d525ec99e5c359!2z44Ki44OK44Oz44OA77yIQW5hbmRhaO-8ieiIsOOBpOOBvOODgOOCpOOCqOODg-ODiOOCteODreODsw!5e0!3m2!1sja!2sjp!4v1735061614740!5m2!1sja!2sjp" width="100%" height="300" loading="lazy" referrerPolicy="no-referrer-when-downgrade" allowFullScreen /><a className="lp-map-link" href="https://www.google.com/maps/search/?api=1&query=静岡県藤枝市下藪田322最林寺" target="_blank" rel="noopener noreferrer">Googleマップで見る</a></section>;
+  return <section className="lp-section lp-access" id="access"><Heading text="アクセス" /><Photo src={temple} alt="最林寺の正面" /><div className="lp-address"><p>{lines.slice(0,2).join("\n")}</p><p>{lines.slice(2,4).join("\n")}</p><p>{lines[4]}</p><p>{lines.slice(5).join("\n")}</p></div><iframe title="最林寺内 Anandahの所在地" src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3272.6330405352337!2d138.26049419999998!3d34.89056!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x601a4f85adbfa935%3A0x7d525ec99e5c359!2z44Ki44OK44Oz44OA77yIQW5hbmRhaO-8ieiIsOOBpOOBvOODgOOCpOOCqOODg-ODiOOCteODreODsw!5e0!3m2!1sja!2sjp!4v1735061614740!5m2!1sja!2sjp" width="100%" height="300" loading="lazy" referrerPolicy="no-referrer-when-downgrade" allowFullScreen /><a className="lp-map-link" href="https://www.google.com/maps/search/?api=1&query=静岡県藤枝市下藪田322最林寺" target="_blank" rel="noopener noreferrer">Googleマップで見る</a></section>;
 }
 export function LandingPage() {
-  return <main className="lp-shell"><header className="lp-header"><Image src={logo} alt="" sizes="36px" /><span><small>{s[9][0].split("\n")[0]}</small>Anandah</span></header><Hero /><Concerns /><Profile /><Differences /><Records /><TempleStory /><Experience /><Questions /><Closing /><Access /><footer className="lp-footer"><p>{s[10][0].split("\n")[0]}</p><p><a href="/lp/tokushoho">特定商取引法に基づく表記</a>｜<a href="/lp/privacy">プライバシーポリシー</a></p></footer><StickyLineButton /><Motion /></main>;
+  return <main className="lp-shell"><header className="lp-header"><Image src={logo} alt="" sizes="36px" /><span><small>{s[9][0].split("\n")[0]}</small>Anandah</span><details className="lp-menu"><summary>メニュー</summary><nav aria-label="ページ内の移動">{menu.map(([id, label]) => <a href={`#${id}`} key={id}>{label}</a>)}</nav></details></header><Hero /><Concerns /><Profile /><Differences /><Records /><TempleStory /><Experience /><Questions /><Closing /><Access /><footer className="lp-footer"><p>{s[10][0].split("\n")[0]}</p><p><a href="/lp/tokushoho">特定商取引法に基づく表記</a>｜<a href="/lp/privacy">プライバシーポリシー</a></p></footer><StickyLineButton /><Motion /></main>;
 }

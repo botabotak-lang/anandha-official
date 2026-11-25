@@ -8,7 +8,10 @@ import { useEffect } from "react";
 export function Motion() {
   useEffect(() => {
     const shell = document.querySelector<HTMLElement>(".lp-shell");
-    if (!shell || window.matchMedia("(prefers-reduced-motion: reduce)").matches || !("IntersectionObserver" in window)) return;
+    const menu = document.querySelector<HTMLDetailsElement>(".lp-menu");
+    const closeMenu = (event: Event) => { if (menu && (event.target as HTMLElement).closest("a")) menu.open = false; };
+    menu?.addEventListener("click", closeMenu);
+    if (!shell || window.matchMedia("(prefers-reduced-motion: reduce)").matches || !("IntersectionObserver" in window)) return () => menu?.removeEventListener("click", closeMenu);
     shell.classList.add("lp-js");
 
     const countUp = (el: HTMLElement) => {
@@ -54,7 +57,7 @@ export function Motion() {
       });
       stickyObserver.observe(first);
     }
-    return () => { observer.disconnect(); stickyObserver?.disconnect(); shell.classList.remove("lp-js"); };
+    return () => { menu?.removeEventListener("click", closeMenu); observer.disconnect(); stickyObserver?.disconnect(); shell.classList.remove("lp-js"); };
   }, []);
   return null;
 }
