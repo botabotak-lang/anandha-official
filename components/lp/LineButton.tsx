@@ -4,7 +4,8 @@ import { MessageCircle, ChevronRight } from "lucide-react";
 
 const DEFAULT_LINE_URL = "https://lin.ee/bbJLZFe";
 const envLineUrl = process.env.NEXT_PUBLIC_LP_LINE_URL;
-export const LP_LINE_URL = envLineUrl && /^https:\/\/(lin\.ee|line\.me)\//.test(envLineUrl) ? envLineUrl : DEFAULT_LINE_URL;
+// 広告から来た方を予約アプリで自動記録するときは、LIFF（https://liff.line.me/<紹介と同じLIFF>/ad?c=<広告の区別>）を入れる（11/28 方式A）。
+export const LP_LINE_URL = envLineUrl && /^https:\/\/(lin\.ee|line\.me|liff\.line\.me)\//.test(envLineUrl) ? envLineUrl : DEFAULT_LINE_URL;
 
 type TrackingWindow = Window & {
   fbq?: (...args: unknown[]) => void;
