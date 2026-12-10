@@ -130,9 +130,9 @@
 .lp-story-portrait { width:62%; margin:40px 0 40px auto; box-shadow:var(--shadow-photo-left); }
 /* 廊下の写真の左の空きに、続きの一文を縦書きで置く（12/10） */
 .lp-story-row { display:flex; justify-content:space-between; align-items:flex-start; gap:16px; margin:40px 0; }
-.lp-story-row>[data-anim] { width:62%; flex-shrink:0; }
+.lp-story-row>[data-anim] { flex:0 1 62%; min-width:0; }
 .lp-story-row .lp-story-portrait { width:100%; margin:0; }
-.lp-shell .lp-story-row .lp-story-side { writing-mode:vertical-rl; font-family:var(--lp-mincho),serif; font-size:var(--size-label); line-height:1.9; letter-spacing:.08em; margin:0 auto; }
+.lp-shell .lp-story-row .lp-story-side { flex-shrink:0; writing-mode:vertical-rl; font-family:var(--lp-mincho),serif; font-size:var(--size-label); line-height:1.7; letter-spacing:.08em; margin:0 auto; }
 .lp-story-left { margin-left:0; margin-right:auto; box-shadow:var(--shadow-photo); }
 .lp-point { border-top:1px solid var(--main); padding-top:16px; margin-bottom:40px; }
 .lp-number { display:block; font-family:var(--lp-lora),serif; font-size:var(--size-number); font-style:italic; font-weight:500; color:var(--gold); line-height:1.5; }
