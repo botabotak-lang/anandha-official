@@ -111,9 +111,10 @@
 .lp-check { flex-shrink:0; width:12px; height:7px; border-left:2px solid var(--main); border-bottom:2px solid var(--main); transform:rotate(-45deg); }
 .lp-arrow { width:20px; height:12px; margin:32px auto; background:var(--main); clip-path:polygon(0 0,100% 0,50% 100%); }
 .lp-shell .lp-concern-end { font-family:var(--lp-mincho),serif; font-size:var(--size-callout); line-height:1.6; text-align:center; margin:0; }
-.lp-profile-top { margin-bottom:32px; }
-.lp-profile-top .lp-photo { width:58%; box-shadow:var(--shadow-photo); margin-bottom:32px; }
-.lp-profile-top .lp-heading { text-align:left; }
+.lp-profile-top { display:flex; justify-content:space-between; align-items:flex-start; margin-bottom:40px; }
+.lp-profile-top .lp-photo { width:58%; box-shadow:var(--shadow-photo); margin:0; }
+/* 写真の右の空きに、見出しを縦書きで置く（12/10 窪田さん「この部分の余白って埋められない？」） */
+.lp-profile-top .lp-heading { writing-mode:vertical-rl; text-align:left; margin:0 4% 0 0; line-height:1.7; letter-spacing:.08em; }
 .lp-prose .lp-text { line-height:1.9; }
 .lp-shell .lp-story-intro { font-family:var(--lp-mincho),serif; font-size:var(--size-intro); line-height:1.6; }
 .lp-story-number { font-family:var(--lp-inter),sans-serif; font-weight:700; }
@@ -127,6 +128,11 @@
 .lp-comparison figcaption { display:flex; justify-content:center; margin-top:10px; padding:2px 4px; border-radius:var(--radius-pill); background:var(--gray); color:var(--white); font-family:var(--lp-lora),serif; font-size:var(--size-small); line-height:1.7; letter-spacing:.05em; }
 .lp-comparison figure:last-child figcaption { background:var(--main-grad); }
 .lp-story-portrait { width:62%; margin:40px 0 40px auto; box-shadow:var(--shadow-photo-left); }
+/* 廊下の写真の左の空きに、続きの一文を縦書きで置く（12/10） */
+.lp-story-row { display:flex; justify-content:space-between; align-items:flex-start; gap:16px; margin:40px 0; }
+.lp-story-row>[data-anim] { width:62%; flex-shrink:0; }
+.lp-story-row .lp-story-portrait { width:100%; margin:0; }
+.lp-shell .lp-story-row .lp-story-side { writing-mode:vertical-rl; font-family:var(--lp-mincho),serif; font-size:var(--size-label); line-height:1.9; letter-spacing:.08em; margin:0 auto; }
 .lp-story-left { margin-left:0; margin-right:auto; box-shadow:var(--shadow-photo); }
 .lp-point { border-top:1px solid var(--main); padding-top:16px; margin-bottom:40px; }
 .lp-number { display:block; font-family:var(--lp-lora),serif; font-size:var(--size-number); font-style:italic; font-weight:500; color:var(--gold); line-height:1.5; }

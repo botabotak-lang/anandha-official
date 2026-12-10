@@ -90,11 +90,11 @@ function Concerns() {
 }
 function Profile() {
   return <section className="lp-section lp-profile" id="profile">
-    <div className="lp-profile-top"><Photo src={portrait} alt="オーナーの窪田佑美" /><Heading text={s[2][0]} /></div>
+    <div className="lp-profile-top"><Photo src={portrait} alt="オーナーの窪田佑美" /><Heading text={s[2][0].replace("オーナーの", "オーナーの\n")} /></div>
     <div className="lp-prose">{s[2].slice(1, 7).map((text, i) => i === 1 ? <p className="lp-text lp-story-intro" key={i}>{text.split(/(3年|50万円)/).map((part, j) => /^(3年|50万円)$/.test(part) ? <strong className="lp-story-number" key={j}>{part}</strong> : part)}</p> : <P text={text} key={i} />)}</div>
     <div className="lp-transformation"><P text={s[2][7].split("\n")[0]} /><div className="lp-gold-medallion" data-anim="pop"><span>{clean(s[2][7].split("\n")[1]).split(/(4|60|50|で、|から)/).map((part, i) => /^(4|60|50)$/.test(part) ? <strong key={i}>{part}</strong> : /^(で、|から)$/.test(part) ? <span key={i}>{part}<br /></span> : part)}</span></div><Comparison before={ownerBefore} after={ownerAfter} who="オーナー" /></div>
-    <P text={s[2][8]} /><div data-anim="wipe"><Photo src={corridor} className="lp-story-portrait" alt="最林寺の廊下に立つオーナー" /></div>
-    <div className="lp-prose">{s[2].slice(9, 15).map((text, i) => <P text={text} key={i} />)}</div><LineButton position="section-3" />
+    <P text={s[2][8]} /><div className="lp-story-row"><P text={s[2][9]} className="lp-story-side" /><div data-anim="wipe"><Photo src={corridor} className="lp-story-portrait" alt="最林寺の廊下に立つオーナー" /></div></div>
+    <div className="lp-prose">{s[2].slice(10, 15).map((text, i) => <P text={text} key={i} />)}</div><LineButton position="section-3" />
   </section>;
 }
 function Differences() {
