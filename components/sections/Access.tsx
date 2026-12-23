@@ -50,7 +50,7 @@ export function Access() {
                       <dd className="text-secondary">
                         女性のお客様専用サロン
                         <span className="block text-base text-text-muted font-medium mt-1">
-                          男性の方のご予約はお受けしておりません
+                          男性は、ご紹介の方のみ<span className="inline-block">お受けしております</span>
                         </span>
                       </dd>
                     </div>

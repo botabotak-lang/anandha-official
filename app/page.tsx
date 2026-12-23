@@ -20,7 +20,7 @@ export default function Home() {
     <div className="bg-background text-text-main">
       <Header />
       <QuickNav />
-      <main className="flex flex-col gap-0">
+      <main className="flex flex-col gap-0 overflow-x-clip">
         <Hero />
         <div className="space-y-0">
           <Owner />

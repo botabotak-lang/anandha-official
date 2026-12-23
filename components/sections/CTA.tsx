@@ -25,7 +25,7 @@ export function CTASection() {
 
         <FadeIn delay={0.15}>
           <p className="mt-10 text-sm md:text-base text-text-muted font-medium border border-border rounded-2xl px-6 py-3 max-w-xl mx-auto">
-            ※ 当サロンは<strong className="text-text font-bold">女性のお客様専用</strong>となっております。男性の方のご予約はお受けしておりません。
+            ※ 当サロンは<strong className="text-text font-bold">女性のお客様専用</strong><span className="inline-block">となっております。</span><br className="hidden md:block" />ただし、男性はご紹介の方のみ<span className="inline-block">お受けしております。</span>
           </p>
         </FadeIn>
 
