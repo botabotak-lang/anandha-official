@@ -73,7 +73,7 @@ export function ButtonLink({
       {variant === "line" ? (
         <LineLogo className="h-7 w-7 shrink-0 flex-shrink-0" />
       ) : Icon ? (
-        <Icon className="size-6" />
+        <Icon className="size-6 shrink-0" />
       ) : null}
       <span className="flex flex-col leading-tight text-left whitespace-nowrap">
         {label}
