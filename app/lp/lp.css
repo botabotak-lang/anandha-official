@@ -351,3 +351,4 @@ html[data-lp-src="th"] .lp-shell .lp-th { display:block; }
 /* 12/31 窪田さん「耳つぼダイエットは文字を大きく、太字でマーカーして」。Threadsから来た方は元の見た目のまま */
 .lp-earpoint { font-size:var(--size-h2); line-height:1.5; }
 html[data-lp-src="th"] .lp-shell .lp-earpoint { font-size:inherit; font-weight:inherit; line-height:inherit; background:none; }
+.lp-sticky-js .lp-sticky:not(.is-shown) { transform:translateY(110%); visibility:hidden; }

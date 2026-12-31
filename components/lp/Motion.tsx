@@ -12,7 +12,33 @@ export function Motion() {
     const menu = document.querySelector<HTMLDetailsElement>(".lp-menu");
     const closeMenu = (event: Event) => { if (menu && (event.target as HTMLElement).closest("a")) menu.open = false; };
     menu?.addEventListener("click", closeMenu);
-    if (!shell || window.matchMedia("(prefers-reduced-motion: reduce)").matches || !("IntersectionObserver" in window)) return () => menu?.removeEventListener("click", closeMenu);
+    if (!shell || !("IntersectionObserver" in window)) return () => menu?.removeEventListener("click", closeMenu);
+    const reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+    const first = document.getElementById("lp-first-line");
+    const sticky = shell.querySelector<HTMLElement>(".lp-sticky");
+    // 広告から来た方の入口は最初のボタンまでが長いので、1画面目の文を過ぎたら固定バーを出し、最初のボタンが見えている間は引っ込める。Threadsから来た方は今までどおり最初のボタンを過ぎてから（12/31）
+    const adCopy = (window as AnandhaLpWindow).__anandhaLp?.threads ? null : shell.querySelector<HTMLElement>(".lp-ad-copy");
+    let stickyObserver: IntersectionObserver | undefined;
+    if (reduced && !adCopy) return () => menu?.removeEventListener("click", closeMenu);
+    if (first && sticky) {
+      const passed = new Map<Element, boolean>();
+      let firstVisible = false;
+      stickyObserver = new IntersectionObserver(entries => {
+        for (const entry of entries) {
+          passed.set(entry.target, !entry.isIntersecting && entry.boundingClientRect.top < 0);
+          if (entry.target === first) firstVisible = entry.isIntersecting;
+        }
+        sticky.classList.toggle("is-shown", !firstVisible && !!(passed.get(adCopy ?? first) || passed.get(first)));
+      });
+      stickyObserver.observe(first);
+      if (adCopy) stickyObserver.observe(adCopy);
+    }
+    if (reduced) {
+      // 動きを減らす設定でも、1画面目の注記が固定バーに隠れないようにする（広告から来た方だけ）
+      shell.classList.add("lp-sticky-js");
+      return () => { menu?.removeEventListener("click", closeMenu); stickyObserver?.disconnect(); shell.classList.remove("lp-sticky-js"); };
+    }
     shell.classList.add("lp-js");
 
     const countUp = (el: HTMLElement) => {
@@ -48,25 +74,6 @@ export function Motion() {
       }
     }, { rootMargin: "0px 0px -12% 0px", threshold: 0.15 });
     shell.querySelectorAll<HTMLElement>("[data-anim]").forEach(el => observer.observe(el));
-
-    const first = document.getElementById("lp-first-line");
-    const sticky = shell.querySelector<HTMLElement>(".lp-sticky");
-    // 広告から来た方の入口は最初のボタンまでが長いので、1画面目の文を過ぎたら固定バーを出し、最初のボタンが見えている間は引っ込める。Threadsから来た方は今までどおり最初のボタンを過ぎてから（12/31）
-    const adCopy = (window as AnandhaLpWindow).__anandhaLp?.threads ? null : shell.querySelector<HTMLElement>(".lp-ad-copy");
-    let stickyObserver: IntersectionObserver | undefined;
-    if (first && sticky) {
-      const passed = new Map<Element, boolean>();
-      let firstVisible = false;
-      stickyObserver = new IntersectionObserver(entries => {
-        for (const entry of entries) {
-          passed.set(entry.target, !entry.isIntersecting && entry.boundingClientRect.top < 0);
-          if (entry.target === first) firstVisible = entry.isIntersecting;
-        }
-        sticky.classList.toggle("is-shown", !firstVisible && !!(passed.get(adCopy ?? first) || passed.get(first)));
-      });
-      stickyObserver.observe(first);
-      if (adCopy) stickyObserver.observe(adCopy);
-    }
     return () => { menu?.removeEventListener("click", closeMenu); observer.disconnect(); stickyObserver?.disconnect(); shell.classList.remove("lp-js"); };
   }, []);
   return null;
