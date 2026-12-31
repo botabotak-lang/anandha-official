@@ -90,6 +90,7 @@ export const sections = [
 // 広告（A「藤枝市のお寺でダイエット？」）から来た方の入口。Threadsから来た方（?src=th）には出さず、sections[0] と sections[5] をそのまま出す（12/31）
 export const adEntry = {
   title: "藤枝市のお寺で\nダイエット？",
+  place: ["最林寺の中・女性専用の", "耳つぼ体験"],
   lead: "静かな和室で、\n伴走型の1対1ダイエット。",
   result: "4か月で−10kg",
   person: "60kg → 50kg・オーナー本人",

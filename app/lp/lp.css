@@ -333,7 +333,10 @@ html[data-lp-src="th"] .lp-shell .lp-th { display:block; }
 .lp-js .lp-hero .lp-ad-copy h1 { animation:none; }
 .lp-ad-copy { padding:20px 24px 0; }
 .lp-shell .lp-ad-copy h1 { margin:0; font-weight:700; font-size:var(--size-result); line-height:1.3; text-shadow:none; }
-.lp-shell .lp-ad-lead { margin:10px 0 0; font-family:var(--lp-mincho),serif; font-size:var(--size-label); line-height:1.6; }
+.lp-shell .lp-ad-place { margin:8px 0 0; font-size:var(--size-label); font-weight:700; line-height:1.5; }
+.lp-ad-place span,.lp-ad-place strong { display:inline-block; }
+.lp-ad-place strong { font-size:var(--size-h2); }
+.lp-shell .lp-ad-lead { margin:6px 0 0; font-family:var(--lp-mincho),serif; font-size:var(--size-label); line-height:1.6; }
 .lp-ad-lead span,.lp-ad-copy .lp-note span { display:inline-block; }
 .lp-ad-record { display:flex; flex-wrap:wrap; align-items:baseline; column-gap:14px; margin-top:12px; }
 .lp-ad-record .lp-case-result { margin:0; display:flex; align-items:baseline; gap:6px; text-align:left; }

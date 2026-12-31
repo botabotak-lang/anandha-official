@@ -76,6 +76,7 @@ function AdEntry() {
     <div className="lp-ad-visual"><Image src={adHero} alt="最林寺の和室で、オーナーの窪田佑美がお客様の耳に施術をしている様子" loading="lazy" sizes="(max-width: 540px) 100vw, 540px" /></div>
     <div className="lp-ad-copy">
       <h1><Typeset text={adEntry.title} /></h1>
+      <p className="lp-ad-place"><span>{adEntry.place[0]}</span><strong className="lp-marker">{adEntry.place[1]}</strong></p>
       <p className="lp-ad-lead">{adEntry.lead.split("\n").map(line => <span key={line}>{line}</span>)}</p>
       <div className="lp-ad-record"><Result text={adEntry.result} still /><p>{adEntry.person}</p></div>
       <p className="lp-text lp-note">{s[0][2].split(/(?<=、)/).map(part => <span key={part}>{part}</span>)}</p>
