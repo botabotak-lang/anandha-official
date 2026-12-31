@@ -1,8 +1,9 @@
 import Image, { type StaticImageData } from "next/image";
-import { sections as s } from "./content";
+import { adEntry, sections as s } from "./content";
 import { LineButton, StickyLineButton } from "./LineButton";
 import logo from "@/public/images/anandah-logo.webp";
 import hero from "@/public/images/lp/shoot_counsel_smile.jpg";
+import adHero from "@/public/images/lp/shoot_treatment_washitsu.jpg";
 import portrait from "@/public/images/lp/shoot_portrait_white2.jpg";
 import ownerBefore from "@/public/images/lp/owner_before.jpg";
 import ownerAfter from "@/public/images/lp/owner_after.jpg";
@@ -64,17 +65,38 @@ function Comparison({ before, after, who }: { before: StaticImageData; after: St
 function Price({ text }: { text: string }) {
   return <div className="lp-price">{text.split("\n").map((line, i) => line.includes("3,080") ? <p key={i} className="lp-price-number"><span className="lp-regular"><span className="lp-regular-label">通常</span><s>3,080円</s><span className="lp-price-arrow"> → </span></span><strong>1,500<span>円</span></strong><small>（税込）</small></p> : <p className={i === 0 ? "lp-price-title" : "lp-price-duration"} key={i}>{line}</p>)}</div>;
 }
-function Result({ text }: { text: string }) {
+function Result({ text, still = false }: { text: string; still?: boolean }) {
   const [period, amount] = clean(text).split("で");
-  return <p className="lp-case-result" data-anim="count"><span className="lp-result-period">{period}で</span><strong className="lp-result-number"><span>−</span><b data-count>{amount.replace("−", "").replace("kg", "")}</b><span>kg</span></strong></p>;
+  return <p className="lp-case-result" data-anim={still ? undefined : "count"}><span className="lp-result-period">{period}で</span><strong className="lp-result-number"><span>−</span><b data-count={still ? undefined : true}>{amount.replace("−", "").replace("kg", "")}</b><span>kg</span></strong></p>;
+}
+// 1画面目の写真は、出す側の1枚だけを先に読み込む（隠れている側の写真を読み込まない）
+const heroPreload = `(function(){var l=document.createElement('link');l.rel='preload';l.as='image';l.fetchPriority='high';l.href=window.__anandhaLp&&window.__anandhaLp.threads?${JSON.stringify(hero.src)}:${JSON.stringify(adHero.src)};document.head.appendChild(l);})();`;
+function AdEntry() {
+  return <div className="lp-ad">
+    <div className="lp-ad-visual"><Image src={adHero} alt="最林寺の和室で、オーナーの窪田佑美がお客様の耳に施術をしている様子" loading="lazy" sizes="(max-width: 540px) 100vw, 540px" /></div>
+    <div className="lp-ad-copy">
+      <h1><Typeset text={adEntry.title} /></h1>
+      <p className="lp-ad-lead">{adEntry.lead.split("\n").map(line => <span key={line}>{line}</span>)}</p>
+      <div className="lp-ad-record"><Result text={adEntry.result} still /><p>{adEntry.person}</p></div>
+      <p className="lp-text lp-note">{s[0][2].split(/(?<=、)/).map(part => <span key={part}>{part}</span>)}</p>
+    </div>
+    <div className="lp-ad-temple">
+      <h2><Typeset text={adEntry.templeTitle} /></h2>
+      {adEntry.temple.map(text => <p className="lp-text" key={text}>{text}</p>)}
+    </div>
+    <p className="lp-ad-area">{s[0][0]}</p>
+  </div>;
 }
 function Hero() {
   return <section className="lp-hero" data-anim="hero">
-    <div className="lp-hero-visual"><Image src={hero} alt="オーナーの窪田佑美が、お客様のお話をうかがっている様子" priority sizes="(max-width: 540px) 92vw, 497px" /></div>
+    <AdEntry />
+    <div className="lp-th">
+    <div className="lp-hero-visual"><Image src={hero} alt="オーナーの窪田佑美が、お客様のお話をうかがっている様子" loading="lazy" sizes="(max-width: 540px) 92vw, 497px" /></div>
     <div className="lp-hero-copy">
       <p className="lp-area">{s[0][0].split("\n").map(line => <span key={line}>{line}</span>)}</p>
       <h1><Typeset text={clean(s[0][1]).split("\n").slice(0, 2).join("\n")} particles /><br /><span className="lp-hero-last"><Typeset text="運動なしで" particles /><span className="lp-hero-months">4か月</span><span className="lp-hero-minus">−</span><strong className="lp-hero-number"><b data-count>10</b></strong><span className="lp-hero-unit">kg</span><span className="lp-hero-stop">。</span></span></h1>
       <P text={s[0][2]} />
+    </div>
     </div>
     <P text={s[0][3]} className="lp-hero-question" />
     <div className="lp-hero-offer">
@@ -120,7 +142,8 @@ function Records() {
   })}<div className="lp-mini-cases">{s[4][3].split("\n").map(line => <article key={line}><p>{line.split("　")[0]}</p><Result text={line.split("　")[1]} /></article>)}</div><P text={s[4][4]} /><LineButton position="section-5" /></section>;
 }
 function TempleStory() {
-  return <section className="lp-temple" id="temple"><div className="lp-temple-banner" data-anim="banner"><Photo src={sky} /><Heading text={s[5][0]} /></div><div className="lp-section"><div className="lp-prose">{s[5].slice(1, 6).map((text, i) => <P text={text} key={i} />)}{s[5].slice(6, 8).map((text, i) => <P text={text} key={i} />)}<div data-anim="wipe"><Photo src={room} className="lp-room" alt="最林寺の中にあるAnandahの部屋" /></div><P text={s[5][8]} className="lp-story-intro" /></div></div></section>;
+  // 1段落目（お寺の娘）と6番目（悩みを話せる場所）は、広告の入口で先に読んでいるので、Threadsから来た方だけに出す
+  return <section className="lp-temple" id="temple"><div className="lp-temple-banner" data-anim="banner"><Photo src={sky} /><div className="lp-th"><Heading text={s[5][0]} /></div><div className="lp-ad"><Heading text={adEntry.chapterTitle} /></div></div><div className="lp-section"><div className="lp-prose">{s[5].slice(1, 8).map((text, i) => <P text={text} key={i} className={i === 0 || i === 5 ? "lp-th" : ""} />)}<div data-anim="wipe"><Photo src={room} className="lp-room" alt="最林寺の中にあるAnandahの部屋" /></div><P text={s[5][8]} className="lp-story-intro" /></div></div></section>;
 }
 const stepsFrom = (text: string) => text.split("\n").slice(1).join("\n").split(/(?=[①②③④])/).filter(Boolean).map(step => step.trim().replace(/^[①②③④]\s*/, "").replace(/\n[　 ]+/g, "\n"));
 function Experience() {
@@ -141,5 +164,5 @@ function Access() {
   return <section className="lp-section lp-access" id="access"><Heading text="アクセス" /><Photo src={temple} alt="最林寺の正面" /><div className="lp-address"><p>{lines.slice(0,2).join("\n")}</p><p>{lines.slice(2,4).join("\n")}</p><p>{lines[4]}</p><p>{lines.slice(5).join("\n")}</p></div><iframe title="最林寺内 Anandahの所在地" src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3272.6330405352337!2d138.26049419999998!3d34.89056!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x601a4f85adbfa935%3A0x7d525ec99e5c359!2z44Ki44OK44Oz44OA77yIQW5hbmRhaO-8ieiIsOOBpOOBvOODgOOCpOOCqOODg-ODiOOCteODreODsw!5e0!3m2!1sja!2sjp!4v1735061614740!5m2!1sja!2sjp" width="100%" height="300" loading="lazy" referrerPolicy="no-referrer-when-downgrade" allowFullScreen /><a className="lp-map-link" href="https://www.google.com/maps/search/?api=1&query=静岡県藤枝市下藪田322最林寺" target="_blank" rel="noopener noreferrer">Googleマップで見る</a></section>;
 }
 export function LandingPage() {
-  return <main className="lp-shell"><header className="lp-header"><Image src={logo} alt="" sizes="36px" /><span><small>{s[9][0].split("\n")[0]}</small>Anandah</span><details className="lp-menu"><summary>メニュー</summary><nav aria-label="ページ内の移動">{menu.map(([id, label]) => <a href={`#${id}`} key={id}>{label}</a>)}</nav></details></header><Hero /><Concerns /><Profile /><Differences /><Records /><TempleStory /><Experience /><Questions /><Closing /><Access /><footer className="lp-footer"><p>{s[10][0].split("\n")[0]}</p><p><a href="/lp/tokushoho">特定商取引法に基づく表記</a>｜<a href="/lp/privacy">プライバシーポリシー</a></p></footer><StickyLineButton /><Motion /></main>;
+  return <main className="lp-shell"><script dangerouslySetInnerHTML={{ __html: heroPreload }} /><header className="lp-header"><Image src={logo} alt="" sizes="36px" /><span><small>{s[9][0].split("\n")[0]}</small>Anandah</span><details className="lp-menu"><summary>メニュー</summary><nav aria-label="ページ内の移動">{menu.map(([id, label]) => <a href={`#${id}`} key={id}>{label}</a>)}</nav></details></header><Hero /><Concerns /><Profile /><Differences /><Records /><TempleStory /><Experience /><Questions /><Closing /><Access /><footer className="lp-footer"><p>{s[10][0].split("\n")[0]}</p><p><a href="/lp/tokushoho">特定商取引法に基づく表記</a>｜<a href="/lp/privacy">プライバシーポリシー</a></p></footer><StickyLineButton /><Motion /></main>;
 }

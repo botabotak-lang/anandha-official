@@ -324,3 +324,24 @@ html:has(.lp-root) { scroll-behavior:smooth; }
 .lp-legal th,.lp-legal td { border:1px solid var(--main); padding:14px 10px; text-align:left; vertical-align:top; overflow-wrap:anywhere; }
 .lp-legal th { background:var(--bg-alt); width:30%; font-weight:500; }
 .lp-back { display:inline-block; margin-top:40px; color:var(--main); }
+/* 12/31 広告「藤枝市のお寺でダイエット？」から来た方の入口。?src=th（Threads）では .lp-th の側だけを出し、12/11の画面のまま */
+.lp-shell .lp-th,html[data-lp-src="th"] .lp-shell .lp-ad { display:none; }
+html[data-lp-src="th"] .lp-shell .lp-th { display:block; }
+.lp-ad-visual { overflow:hidden; border-radius:0 0 0 var(--radius-hero); }
+.lp-ad-visual img { display:block; width:100%; height:auto; }
+.lp-js .lp-ad-visual img { animation:lp-zoom-out 2.6s cubic-bezier(.2,.7,.2,1) both; }
+.lp-js .lp-hero .lp-ad-copy h1 { animation:none; }
+.lp-ad-copy { padding:20px 24px 0; }
+.lp-shell .lp-ad-copy h1 { margin:0; font-weight:700; font-size:var(--size-result); line-height:1.3; text-shadow:none; }
+.lp-shell .lp-ad-lead { margin:10px 0 0; font-family:var(--lp-mincho),serif; font-size:var(--size-label); line-height:1.6; }
+.lp-ad-lead span,.lp-ad-copy .lp-note span { display:inline-block; }
+.lp-ad-record { display:flex; flex-wrap:wrap; align-items:baseline; column-gap:14px; margin-top:12px; }
+.lp-ad-record .lp-case-result { margin:0; display:flex; align-items:baseline; gap:6px; text-align:left; }
+.lp-shell .lp-ad-record .lp-case-result { margin:0; text-align:left; }
+.lp-ad-record .lp-result-period { font-family:var(--lp-mincho),serif; font-size:var(--size-callout); }
+.lp-ad-record .lp-result-number { line-height:1.2; }
+.lp-ad-record>p:last-child { font-size:var(--size-secondary); line-height:1.7; }
+.lp-shell .lp-ad-copy .lp-note { margin:6px 0 0; }
+.lp-ad-temple { margin-top:32px; padding:32px 24px 10px; background:var(--bg-alt); }
+.lp-shell .lp-ad-temple h2 { margin:0 0 20px; font-size:var(--size-callout); line-height:1.5; letter-spacing:-.05em; }
+.lp-shell .lp-ad-area { margin:32px 24px 8px; font-size:var(--size-secondary); line-height:1.7; text-align:center; white-space:pre-line; }
