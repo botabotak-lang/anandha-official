@@ -18,7 +18,7 @@ export function Motion() {
     const first = document.getElementById("lp-first-line");
     const sticky = shell.querySelector<HTMLElement>(".lp-sticky");
     // 広告から来た方の入口は最初のボタンまでが長いので、1画面目の文を過ぎたら固定バーを出し、最初のボタンが見えている間は引っ込める。Threadsから来た方は今までどおり最初のボタンを過ぎてから（12/31）
-    const adCopy = (window as AnandhaLpWindow).__anandhaLp?.threads ? null : shell.querySelector<HTMLElement>(".lp-ad-copy");
+    const adCopy = (window as AnandhaLpWindow).__anandhaLp?.threads ? null : [...shell.querySelectorAll<HTMLElement>(".lp-ad-copy")].find(el => el.getClientRects().length > 0) ?? null;
     let stickyObserver: IntersectionObserver | undefined;
     if (reduced && !adCopy) return () => menu?.removeEventListener("click", closeMenu);
     if (first && sticky) {

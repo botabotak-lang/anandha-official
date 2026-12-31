@@ -17,9 +17,9 @@ type TrackingWindow = Window & {
 export function LineButton({ position, id }: { position: string; id?: string }) {
   const [href, setHref] = useState(LP_LINE_URL);
   useEffect(() => {
-    // Threadsから来たかの判定と目印の差し替えは、layout の読み込み中のスクリプト（threads-source.ts）が置いたものを使う。
+    // どこから来たか（Threads・広告ごとの入口）の判定と目印の差し替えは、layout の読み込み中のスクリプト（threads-source.ts）が置いたものを使う。
     const lp = (window as AnandhaLpWindow).__anandhaLp;
-    if (lp?.threads) setHref(lp.lineUrl(LP_LINE_URL));
+    if (lp) setHref(lp.lineUrl(LP_LINE_URL));
   }, []);
   function track() {
     const tracking = window as TrackingWindow;

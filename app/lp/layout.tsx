@@ -35,6 +35,7 @@ export default function LPLayout({ children }: { children: React.ReactNode }) {
       y=l.getElementsByTagName(r)[0];y.parentNode.insertBefore(t,y);
       })(window,document,'clarity','script',${JSON.stringify(clarityId).replace(/</g, "\\u003c")});
       if(window.__anandhaLp&&window.__anandhaLp.threads){clarity('set','src','th');}
+      else if(window.__anandhaLp){clarity('set','entry',window.__anandhaLp.entry);}
     `}</Script>}
   </>;
 }

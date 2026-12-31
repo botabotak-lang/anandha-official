@@ -352,3 +352,8 @@ html[data-lp-src="th"] .lp-shell .lp-th { display:block; }
 .lp-earpoint { font-size:var(--size-h2); line-height:1.5; }
 html[data-lp-src="th"] .lp-shell .lp-earpoint { font-size:inherit; font-weight:inherit; line-height:inherit; background:none; }
 .lp-sticky-js .lp-sticky:not(.is-shown) { transform:translateY(110%); visibility:hidden; }
+/* 「4か月−10kg」の見出しの入口（ad-entries.ts の title:"record"） */
+.lp-ad-copy-record { padding-left:16px; padding-right:16px; }
+.lp-shell .lp-ad-copy-record .lp-ad-place { margin:0 0 6px; }
+.lp-shell .lp-ad-copy-record h1 { font-size:var(--size-h2); line-height:1.5; }
+.lp-ad-copy-record .lp-ad-record { margin-top:4px; }
