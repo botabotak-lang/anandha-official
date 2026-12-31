@@ -5,6 +5,8 @@ import treatment from "@/public/images/lp/shoot_treatment_washitsu.jpg";
 // 入口を足すとき：この一覧に1件足す（写真は public/images/lp/ に置いて import）。広告のリンクは /lp?src=<mark>。ほかのファイルは直さない。
 //   - 一覧の1件目が、印の無い /lp の入口。
 //   - mark は英小文字・数字・ハイフン。"th" は Threads が使っているので使わない（threads-source.ts）。
+//     広告のリンクには小文字のまま入れる（大文字だと1件目の入口になる）。
+//   - 写真は横長（今の写真と同じくらいの縦横比）。縦長だと、開いてすぐの画面が写真で埋まる。
 //   - campaign は LINEボタンの行き先の印（c=）。予約アプリが受け取れるのは英小文字・数字・-_ の32文字まで。「th-」で始めない（Threadsとして数えられる）。
 export type AdEntryContent = {
   /** 広告のリンクに付ける印（/lp?src=<mark>）。1件目は印なし＝null */
