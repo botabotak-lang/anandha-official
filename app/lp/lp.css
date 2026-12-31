@@ -345,3 +345,6 @@ html[data-lp-src="th"] .lp-shell .lp-th { display:block; }
 .lp-ad-temple { margin-top:32px; padding:32px 24px 10px; background:var(--bg-alt); }
 .lp-shell .lp-ad-temple h2 { margin:0 0 20px; font-size:var(--size-callout); line-height:1.5; letter-spacing:-.05em; }
 .lp-shell .lp-ad-area { margin:32px 24px 8px; font-size:var(--size-secondary); line-height:1.7; text-align:center; white-space:pre-line; }
+/* 12/31 窪田さん「耳つぼダイエットは文字を大きく、太字でマーカーして」。Threadsから来た方は元の見た目のまま */
+.lp-earpoint { font-size:var(--size-h2); line-height:1.5; }
+html[data-lp-src="th"] .lp-shell .lp-earpoint { font-size:inherit; font-weight:inherit; line-height:inherit; background:none; }

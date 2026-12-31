@@ -110,10 +110,17 @@ function Hero() {
 function Concerns() {
   return <section className="lp-section lp-concerns"><Heading text={s[1][0]} /><ul data-anim="list">{s[1][1].split("□").filter(Boolean).map((item, i) => <li key={i} style={{ transitionDelay: `${i * 90}ms` }}><span className="lp-check" aria-hidden="true" /><span>{item.trim().replace(/\n　/g, "\n")}</span></li>)}</ul><div className="lp-arrow" aria-hidden="true" /><p className="lp-text lp-concern-end"><Typeset text={s[1][2]} particles /></p></section>;
 }
+// 広告（お寺）から来た方に「耳つぼダイエットのこと」と分かるよう、出会いの一文の「耳つぼダイエット」だけを大きくする。Threadsから来た方には lp.css で元の見た目に戻す（12/31 窪田さん）
+const earpointLead = "そこで出会ったのが、\n";
+function EarpointP({ text }: { text: string }) {
+  const [before, after] = text.split(earpointLead);
+  const word = "耳つぼダイエット";
+  return <p className="lp-text">{before}{earpointLead}<strong className="lp-marker lp-earpoint" data-anim="marker">{word}</strong>{after.slice(word.length)}</p>;
+}
 function Profile() {
   return <section className="lp-section lp-profile" id="profile">
     <div className="lp-profile-top"><Photo src={portrait} alt="オーナーの窪田佑美" /><Heading text={s[2][0].replace("オーナーの", "オーナーの\n")} /></div>
-    <div className="lp-prose">{s[2].slice(1, 7).map((text, i) => i === 1 ? <p className="lp-text lp-story-intro" key={i}>{text.split(/(3年|50万円)/).map((part, j) => /^(3年|50万円)$/.test(part) ? <strong className="lp-story-number" key={j}>{part}</strong> : part)}</p> : <P text={text} key={i} />)}</div>
+    <div className="lp-prose">{s[2].slice(1, 7).map((text, i) => i === 1 ? <p className="lp-text lp-story-intro" key={i}>{text.split(/(3年|50万円)/).map((part, j) => /^(3年|50万円)$/.test(part) ? <strong className="lp-story-number" key={j}>{part}</strong> : part)}</p> : text.includes(earpointLead) ? <EarpointP text={text} key={i} /> : <P text={text} key={i} />)}</div>
     <div className="lp-transformation"><P text={s[2][7].split("\n")[0]} /><div className="lp-gold-medallion" data-anim="pop"><span>{clean(s[2][7].split("\n")[1]).split(/(4|60|50|で、|から)/).map((part, i) => /^(4|60|50)$/.test(part) ? <strong key={i}>{part}</strong> : /^(で、|から)$/.test(part) ? <span key={i}>{part}<br /></span> : part)}</span></div><Comparison before={ownerBefore} after={ownerAfter} who="オーナー" /></div>
     <P text={s[2][8]} /><div className="lp-story-row"><P text={s[2][9]} className="lp-story-side" /><div data-anim="wipe"><Photo src={corridor} className="lp-story-portrait" alt="最林寺の廊下に立つオーナー" /></div></div>
     <div className="lp-prose">{s[2].slice(10, 15).map((text, i) => <P text={text} key={i} />)}</div><LineButton position="section-3" />
